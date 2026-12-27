@@ -14,10 +14,10 @@ MCP는 에이전트가 외부 도구를 호출하는 규약입니다. 이 서버
 node -v
 npm -v
 npx -v
-npm view @wondermove-inc/tech-radar-mcp@1.0.0 version
+npm view @wondermove-inc/tech-radar-mcp@1.0.1 version
 ```
 
-첫 세 줄에는 각 버전이, 마지막에는 공개 npm 패키지 버전 `1.0.0`이 나옵니다. 저장소를 복제하거나 서버를 따로 띄울 필요가 없습니다. 아래에서 사용하는 CLI 하나를 선택하세요. 이미 `tech-radar`가 등록돼 있다면 기존 설정을 확인하고 추가 명령을 건너뛰세요.
+첫 세 줄에는 각 버전이, 마지막에는 공개 npm 패키지 버전 `1.0.1`이 나옵니다. 저장소를 복제하거나 서버를 따로 띄울 필요가 없습니다. 아래에서 사용하는 CLI 하나를 선택하세요. 이미 `tech-radar`가 등록돼 있다면 기존 설정을 확인하고 추가 명령을 건너뛰세요.
 
 ### 2A. Claude Code에 연결하기
 
@@ -27,7 +27,7 @@ npm view @wondermove-inc/tech-radar-mcp@1.0.0 version
 claude --version
 claude auth status
 claude mcp list
-claude mcp add --scope local tech-radar -- npx -y @wondermove-inc/tech-radar-mcp@1.0.0
+claude mcp add --scope local tech-radar -- npx -y @wondermove-inc/tech-radar-mcp@1.0.1
 claude mcp get tech-radar
 claude mcp list
 ```
@@ -42,7 +42,7 @@ claude mcp list
 codex --version
 codex login status
 codex mcp list
-codex mcp add tech-radar -- npx -y @wondermove-inc/tech-radar-mcp@1.0.0
+codex mcp add tech-radar -- npx -y @wondermove-inc/tech-radar-mcp@1.0.1
 codex mcp get tech-radar
 codex mcp list
 ```
@@ -89,15 +89,15 @@ CLI 대화창에 다음 문장을 입력하세요. 도구 사용 승인을 요�
 
 > tech-radar의 search_radar로 brand-guidelines를 검색하고 packages에서 원본 저장소, 커밋, 경로를 보여 줘. 설치는 하지 마.
 
-[Skill Store](https://tech.wondermove.net/skills/)와 [고정된 원본 폴더](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/brand-guidelines)에서 지침과 라이선스를 읽으세요. 1.0.0은 Anthropic 색상과 글꼴을 제안하는 `brand-guidelines`와 웹 화면을 설계하는 `frontend-design`만 두 CLI에 설치할 수 있습니다. 일반 소개 글이 모두 설치 대상인 것은 아닙니다.
+[Skill Store](https://tech.wondermove.net/skills/)와 [고정된 원본 폴더](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/brand-guidelines)에서 지침과 라이선스를 읽으세요. 1.0.1은 Anthropic 색상과 글꼴을 제안하는 `brand-guidelines`와 웹 화면을 설계하는 `frontend-design`만 두 CLI에 설치할 수 있습니다. 일반 소개 글이 모두 설치 대상인 것은 아닙니다.
 
 ### 2. 취소한 뒤 다시 실행해 승인하기
 
 프로젝트 루트의 대화형 터미널에서 사용하는 CLI에 맞는 **한 줄만** 실행하세요.
 
 ```sh
-npx -y @wondermove-inc/tech-radar-mcp@1.0.0 install-skill claude brand-guidelines
-npx -y @wondermove-inc/tech-radar-mcp@1.0.0 install-skill codex brand-guidelines
+npx -y @wondermove-inc/tech-radar-mcp@1.0.1 install-skill claude brand-guidelines
+npx -y @wondermove-inc/tech-radar-mcp@1.0.1 install-skill codex brand-guidelines
 ```
 
 1. 처음에는 아무것도 입력하지 않고 Enter를 누르세요. `설치 취소`가 나오고 스킬 폴더가 생기지 않습니다.
@@ -136,7 +136,7 @@ codex mcp list
 
 목록에 `tech-radar`가 없는지 확인하고 CLI를 재시작하세요. 이미 설치한 스킬은 남습니다.
 
-**서버를 업데이트하려면** `npm view @wondermove-inc/tech-radar-mcp version`으로 최신 버전을 확인하세요. 변경 내용을 검토한 뒤 기존 연결을 해제하고 등록 명령의 `@1.0.0`을 원하는 버전으로 바꾸세요. 새 세션에서 첫 글 읽기를 반복하세요.
+**서버를 업데이트하려면** `npm view @wondermove-inc/tech-radar-mcp version`으로 최신 버전을 확인하세요. 변경 내용을 검토한 뒤 기존 연결을 해제하고 등록 명령의 `@1.0.1`을 원하는 버전으로 바꾸세요. 새 세션에서 첫 글 읽기를 반복하세요.
 
 ## 보안과 개인정보
 
