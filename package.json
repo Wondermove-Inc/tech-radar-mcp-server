@@ -32,5 +32,13 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wondermove-Inc/tech-radar-mcp-server.git"
+  },
+  "homepage": "https://github.com/Wondermove-Inc/tech-radar-mcp-server#readme",
+  "bugs": {
+    "url": "https://github.com/Wondermove-Inc/tech-radar-mcp-server/issues"
   }
 }

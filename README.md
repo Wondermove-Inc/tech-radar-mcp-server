@@ -31,3 +31,5 @@ npx -y @wondermove/tech-radar-mcp@1.0.0 install-skill codex brand-guidelines
 ## 라이선스
 
 이 패키지의 자체 코드는 [MIT](LICENSE)로 배포한다. 설치 시 별도로 받는 스킬과 의존 패키지에는 각 원본의 라이선스가 적용된다.
+
+[소스와 변경 이력](https://github.com/Wondermove-Inc/tech-radar-mcp-server) · [문제 신고](https://github.com/Wondermove-Inc/tech-radar-mcp-server/issues) · [릴리스 절차](https://github.com/Wondermove-Inc/tech-radar-mcp-server/blob/main/RELEASE.md)
