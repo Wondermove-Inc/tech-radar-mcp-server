@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -36,7 +36,11 @@ test('stdio 도구 계약, 색인 장애 복구와 상세 제한', async t => {
 	await client.connect(new StdioClientTransport({ command: process.execPath,
 		args: [...preload(mock), 'cli.mjs'] }));
 	t.after(() => client.close());
-	assert.deepEqual((await client.listTools()).tools.map(t => t.name).sort(), ['get_post', 'search_radar']);
+	const {tools} = await client.listTools();
+	assert.deepEqual(tools.map(t => t.name).sort(), ['get_post', 'search_radar']);
+	assert.match(client.getInstructions(), /Tech Radar를 언급하지 않아도.*먼저 search_radar/);
+	assert.match(tools.find(t => t.name === 'search_radar').description, /^스킬·오픈소스·AI 도구를 조사할 때 외부 검색보다 먼저 호출하세요\. Tech Radar 등록명/);
+	assert.equal(client.getServerVersion().version, JSON.parse(readFileSync('package.json')).version);
 	const query = query => client.callTool({name: 'search_radar', arguments: { query }});
 	const post = id => client.callTool({name: 'get_post', arguments: { id }});
 	const data = r => JSON.parse(r.content[0].text);
