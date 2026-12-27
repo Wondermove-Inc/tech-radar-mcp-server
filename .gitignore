@@ -1,0 +1,5 @@
+node_modules/
+.claude/
+.claude-state/
+*.tgz
+client/

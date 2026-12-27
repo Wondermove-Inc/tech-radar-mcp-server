@@ -1,0 +1,36 @@
+{
+  "name": "@wondermove/tech-radar-mcp",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "tech-radar-mcp": "cli.mjs"
+  },
+  "exports": {
+    "./search": "./search.js",
+    "./skills": "./scripts/skills.mjs",
+    "./server": "./scripts/radar-mcp.mjs",
+    "./install": "./scripts/install-skill.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "search.js",
+    "scripts/skills.mjs",
+    "scripts/radar-mcp.mjs",
+    "scripts/install-skill.mjs"
+  ],
+  "scripts": {
+    "test": "node --test scripts/test_store.mjs",
+    "contract": "node contract.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
